@@ -13,7 +13,7 @@ deployment.
 
 | Skill | What it does | Version |
 |---|---|---|
-| [`website-design-refinement`](skills/website-design-refinement/) | Senior-level UI/UX audit, redesign and **section-scoped editing** for websites and web apps. | 1.1.0 |
+| [`design-craft`](skills/design-craft/) | Design Craft: senior-level UI/UX audit, redesign and **section-scoped editing** for websites and web apps. | 1.2.0 |
 
 ## Install
 
@@ -24,7 +24,7 @@ Using the Vercel Skills CLI (Node.js 22+):
 npx skills add bizrohitt/ai-skills --list
 
 # Install the design skill
-npx skills add bizrohitt/ai-skills --skill website-design-refinement
+npx skills add bizrohitt/ai-skills --skill design-craft
 ```
 
 Add `-g` to install for your user account instead of the current project, or
@@ -35,7 +35,7 @@ folder for each supported agent.
 
 ```bash
 git clone https://github.com/bizrohitt/ai-skills.git
-cp -r ai-skills/skills/website-design-refinement <your-agent-skills-folder>/
+cp -r ai-skills/skills/design-craft <your-agent-skills-folder>/
 ```
 
 ## Repository layout
@@ -46,7 +46,7 @@ ai-skills/
 ├── LICENSE
 ├── CHANGELOG.md
 └── skills/
-    └── website-design-refinement/
+    └── design-craft/
         ├── SKILL.md
         ├── README.md
         ├── references/

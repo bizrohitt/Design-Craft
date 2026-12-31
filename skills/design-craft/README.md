@@ -1,4 +1,4 @@
-# Website Design & UI/UX Refinement
+# Design Craft
 
 An agent skill that turns an AI coding agent into a disciplined senior product
 designer and front-end engineer. It covers UI/UX audits, inspiration studies,
@@ -9,7 +9,7 @@ without regenerating or breaking the rest.
 ## What is inside
 
 ```
-website-design-refinement/
+design-craft/
 ├── SKILL.md                       # Agent Skills spec entry point (instructions)
 ├── README.md                      # This file
 ├── references/
@@ -29,7 +29,7 @@ With the Vercel Skills CLI (installs for Claude Code, Codex, Cursor, OpenCode
 and other supported agents):
 
 ```bash
-npx skills add bizrohitt/ai-skills --skill website-design-refinement
+npx skills add bizrohitt/ai-skills --skill design-craft
 ```
 
 Pick the agents you use when prompted, or pass `-a <agent>` / `-g` for a
@@ -39,7 +39,7 @@ user-wide install. To only look before installing:
 npx skills add bizrohitt/ai-skills --list
 ```
 
-Or copy the `website-design-refinement/` folder into your agent's skills
+Or copy the `design-craft/` folder into your agent's skills
 directory (for example `.agents/skills/`, `.claude/skills/` or
 `.opencode/skills/`).
 

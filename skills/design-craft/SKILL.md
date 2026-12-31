@@ -1,15 +1,15 @@
 ---
-name: website-design-refinement
+name: design-craft
 description: Professional UI/UX design, redesign and refinement for websites and web apps. Use when studying a reference website for inspiration, auditing visual or UX quality, repairing or polishing a landing page or individual section, fixing generic "AI-looking" design, improving typography, spacing, colour, hierarchy, responsiveness or interactions, or when the user asks to change ONE section (hero, navbar, pricing table, footer, card) without regenerating the rest of the page. Supports section-scoped edits, full redesigns, page refinement, reference analysis and UX optimisation.
 license: MIT
 compatibility: Works in any code repository with a runnable dev server and a browser for screenshots. The bundled capture script needs Node.js 22+ and Playwright available in the project. No external services are required.
 metadata:
   author: bizrohitt
-  version: "1.1.0"
-  updated: "2026-12-30"
+  version: "1.2.0"
+  updated: "2026-12-31"
 ---
 
-# Website Design & UI/UX Refinement
+# Design Craft
 
 Act as a senior product designer and front-end engineer. The result must look
 intentional, cohesive, responsive, accessible and maintainable — like a

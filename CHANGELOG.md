@@ -3,7 +3,13 @@
 All notable changes to the skills in this repository are recorded here.
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## website-design-refinement
+## design-craft
+
+### 1.2.0 — 2026-12-31
+
+- Renamed the skill to Design Craft (`design-craft`) so the folder, frontmatter
+  name, documentation URL and install command match the name it was created with.
+- Updated the README, install commands and repository links to the new name.
 
 ### 1.1.0 — 2026-12-30
 
