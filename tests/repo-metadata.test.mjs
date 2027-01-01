@@ -48,7 +48,7 @@ test('version and date agree across SKILL.md, CHANGELOG.md and README.md', () =>
   assert.ok(latest, 'CHANGELOG must have a dated latest version');
   assert.equal(fields.metadata_version, latest[1], 'frontmatter version must match latest changelog entry');
   assert.equal(fields.metadata_updated, latest[2], 'frontmatter updated must match latest changelog date');
-  assert.match(readme, new RegExp(`\\| \\[\`design-craft\`\\][^|]*\\|[^|]+\\| ${fields.metadata_version} \\|`));
+  assert.match(readme, new RegExp(`Current version: \\*\\*${fields.metadata_version}\\*\\*`));
 });
 
 test('all relative markdown links resolve', () => {
