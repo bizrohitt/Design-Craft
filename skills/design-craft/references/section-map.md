@@ -21,7 +21,11 @@ Anything marked **shared** is read-only during a section edit unless the
 change is an opt-in variant or the user explicitly widens scope to every
 consumer.
 
-## Filled example — Next.js App Router project
+## Illustrative example — Next.js App Router project
+
+The file paths, API routes and selectors below are from an **example** app, not
+a contract for the project you are working in. Build your own map using the
+steps above and verify every path against the actual codebase.
 
 | Part | Files | Notes / contract |
 |---|---|---|
