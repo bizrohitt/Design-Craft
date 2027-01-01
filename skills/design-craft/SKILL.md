@@ -2,11 +2,11 @@
 name: design-craft
 description: Professional UI/UX design, redesign and refinement for websites and web apps. Use when studying a reference website for inspiration, auditing visual or UX quality, repairing or polishing a landing page or individual section, fixing generic "AI-looking" design, improving typography, spacing, colour, hierarchy, responsiveness or interactions, or when the user asks to change ONE section (hero, navbar, pricing table, footer, card) without regenerating the rest of the page. Supports section-scoped edits, full redesigns, page refinement, reference analysis and UX optimisation.
 license: MIT
-compatibility: Works in any code repository with a runnable dev server and a browser for screenshots. The bundled capture script needs Node.js 22+ and Playwright available in the project. No external services are required.
+compatibility: Works in any code repository with a runnable dev server and a browser for screenshots. The bundled capture script needs Node.js 22+, the playwright npm package installed in the target project, and a Playwright or Chrome/Edge browser binary. No external services are required.
 metadata:
   author: bizrohitt
-  version: "1.2.0"
-  updated: "2026-12-31"
+  version: "1.3.0"
+  updated: "2027-01-01"
 ---
 
 # Design Craft
@@ -51,9 +51,10 @@ Read only what the task needs, in this order:
 Non-negotiables:
 
 - **Tokens only.** No hex/rgb/hsl values, arbitrary colours, invented radii or
-  fonts in components. Missing token? Add it in the token file with light and
-  dark values first, verify contrast, log it. In section-edit mode, do not
-  change global tokens — see the scope protocol below.
+  fonts in components. Missing token? In full redesign or page refinement, add
+  it in the token file with light and dark values first, verify contrast, log
+  it. In section-edit mode, global tokens are frozen: stop and ask to widen
+  scope (or add an opt-in local variant) — see the scope protocol below.
 - **File and function discipline.** Respect the project's size limits (for
   example ≤ 300 lines per file, ≤ 50 lines per function). Split by
   responsibility when a file nears the limit. Keep logic in services or libs,
@@ -73,30 +74,44 @@ Non-negotiables:
 
 ## Toolkit
 
-Bundled helpers live in this skill folder. Run them from the project root;
-output goes to the OS temp directory, never commit it.
+Bundled helpers live in `<skill-dir>/` (where your agent installed this skill —
+for example `.claude/skills/design-craft/`, `.agents/skills/design-craft/` or
+`~/.claude/skills/design-craft/`). Run them from the **project root** using the
+path to that folder; they resolve Playwright and config from the project root,
+so both project-wide and user-wide installs work. Output goes to the OS temp
+directory unless `--out` is passed; never commit it.
 
-- `scripts/capture.mjs` — Playwright screenshots plus an audit manifest for
-  baselines and after-shots. Needs the dev server running and `playwright`
-  installed in the project. Captures full-page and optional single-section
-  screenshots in light and dark at the given widths, and records horizontal
-  overflow, theme mismatch, `h1` count, heading skips, missing alt text,
-  unnamed controls and console errors. Falls back to installed Chrome or Edge
-  if Playwright's bundled browser is missing, and hides the Next.js dev-tools
-  overlay so captures show product UI only. Example:
+- `<skill-dir>/scripts/capture.mjs` — Playwright screenshots plus an audit
+  manifest for baselines and after-shots. Needs the dev server running, the
+  `playwright` npm package installed in the project (`npm i -D playwright`),
+  and a Chromium, Chrome or Edge binary. Captures full-page and optional
+  single-section screenshots in light and dark at the given widths, and records
+  horizontal overflow, `scrollHeight`, target `sectionRect`, theme detection,
+  `h1` count, heading skips, missing alt text, unnamed controls and console
+  errors. Theme is read from `data-theme`, a `light`/`dark` class,
+  `meta[name="color-scheme"]`, or `prefers-color-scheme`; use `--theme-attr`
+  or `--theme-storage-key` for apps with a custom theme switch. Interactive
+  states use `--hover`, `--focus`, `--click` and `--state`; use `--zoom 2` for
+  200% zoom and `--reduced-motion` for reduced motion. Falls back to installed
+  Chrome or Edge if Playwright's bundled browser is missing, and hides the
+  Next.js dev-tools overlay. Example:
 
-  `node scripts/capture.mjs --routes "/" --widths 360,768,1280,1440 --selector "section:has(h1)"`
+  `node <skill-dir>/scripts/capture.mjs --routes "/" --selector "section:has(h1)" --strict`
 
-  `--help` lists options; `--strict` exits 1 on any issue; it writes
-  `manifest.json` next to the screenshots.
-- `scripts/check-tokens.mjs` — flags hardcoded hex/rgb/hsl/oklch colours in
-  `src/` (`tokens.css` and seed payloads excluded). Adapt the ignore list to
-  the project's token file before the first run.
+  Default widths are `320,360,390,768,1280,1440` and both themes; `--help`
+  lists all options. `--strict` exits 1 on any issue; it writes `manifest.json`
+  next to the screenshots. Compare two manifests for before/after proof.
+- `<skill-dir>/scripts/check-tokens.mjs` — flags hardcoded
+  hex/rgb/hsl/hwb/lab/lch/oklab/oklch colours outside the token file. Defaults
+  to `--src src --tokens src/styles/tokens.css --ignore src/db/seed/`; pass
+  flags instead of editing the installed script for other layouts, e.g.
+  `--src app --tokens app/tokens.css --ignore app/generated/`.
 - `references/playbooks.md` — templates for the reference read, direction
   brief, section contract, audit report, QA sign-off, final report and skill
   self-tests.
-- `references/section-map.md` — how to build a route → section → files map, with
-  a filled example from a Next.js App Router project.
+- `references/section-map.md` — how to build a route → section → files map,
+  with an illustrative Next.js App Router example (not a contract for your
+  project).
 - `examples/hero-refinement-brief.md` — a real section-edit example: audit
   table, direction brief, protected contract, measurements and limitations.
 
@@ -114,10 +129,12 @@ do not guess and restyle the whole site.
 Inspect the current implementation and render it if a browser or dev server is
 available.
 
-- Capture a baseline with `scripts/capture.mjs`: full-page screenshots at
-  360/390, 768, 1280 and 1440 px, light and dark, plus open menus, hover,
-  focus and error states if relevant. It writes temp files outside the repo
-  with a manifest of automated checks; never commit them unless asked.
+- Capture a baseline with `<skill-dir>/scripts/capture.mjs`: full-page
+  screenshots at 320, 360, 390, 768, 1280 and 1440 px, light and dark, plus
+  interactive states (`--hover`, `--focus`, `--click`, `--state`), `--zoom 2`
+  and `--reduced-motion` where relevant. It writes temp files outside the repo
+  with a manifest of automated checks (including `scrollHeight` and
+  `sectionRect`); never commit them unless asked.
 - Read the code boundaries: route → layout → section component → shared
   children. Note data sources, props, URL and query state, forms, links and
   handlers.
@@ -179,8 +196,9 @@ concrete plan:
 ### 5. Render, inspect and iterate
 
 Use real screenshots, not assumptions — capture after-shots with
-`scripts/capture.mjs` at 360/390, 768, 1280 and 1440 px, light and dark, plus
-interactive states. Run the SMELL tests:
+`<skill-dir>/scripts/capture.mjs` using the **exact same flags** as the
+baseline (320, 360, 390, 768, 1280 and 1440 px, light and dark, plus any
+interactive-state flags). Run the SMELL tests:
 
 - **Squint** — is the focal point obvious?
 - **5-second** — can a newcomer tell what this is and what to do?
@@ -260,12 +278,13 @@ Write down what must stay identical:
 **4. Prove isolation.**
 
 - Diff files: every changed path must be in scope.
-- Before/after screenshots from `scripts/capture.mjs` with the same routes,
-  widths, themes and selector: the target section must improve; regions
-  outside its bounding box must be unchanged apart from unavoidable text or
-  flow reflow inside the same section — call out any page height or seam
-  change. Compare the manifests: no new overflow, unnamed controls or console
-  errors.
+- Before/after screenshots from `<skill-dir>/scripts/capture.mjs` with the
+  same routes, widths, themes, selector and state flags: the target section
+  must improve; regions outside its bounding box must be unchanged apart from
+  unavoidable text or flow reflow inside the same section — call out any page
+  height or seam change. Compare the manifests' `scrollHeight`, `sectionRect`,
+  `overflowX`, `unnamedControls` and `issues`: no new overflow, unnamed
+  controls or console errors.
 - Re-check adjacent sections and mobile stacking, then run focused tests and
   the full check.
 

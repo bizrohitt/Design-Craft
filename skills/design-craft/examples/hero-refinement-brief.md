@@ -82,7 +82,9 @@ Only `src/components/home/Hero.tsx` changed.
 | 1440 | 607 | 571 | −36 |
 
 - Before and after capture runs: 18 entries each, 0 issues, 0 horizontal
-  overflow, theme matches, one `h1`, no skipped heading levels.
+  overflow, theme matches, one `h1`, no skipped heading levels. The height
+  table above comes from the manifests' `scrollHeight` / `sectionRect.height`
+  measurements (the `--selector` flag records the hero bounding box).
 - Component tests: 7/7 pass (search contract, posters, lazy scene mount, type
   links).
 - Browser interaction probe: chip hover ring, ≥ 44 px targets, input focus

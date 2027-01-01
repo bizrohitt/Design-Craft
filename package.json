@@ -1,0 +1,13 @@
+{
+  "name": "design-craft",
+  "private": true,
+  "type": "module",
+  "description": "Design Craft agent skill repository",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check skills/design-craft/scripts/capture.mjs && node --check skills/design-craft/scripts/check-tokens.mjs && npm test"
+  }
+}

@@ -1,19 +1,19 @@
-# AI Skills
+# Design Craft
 
-A small, open collection of agent skills by [bizrohitt](https://github.com/bizrohitt).
+An open collection of agent skills by [bizrohitt](https://github.com/bizrohitt),
+starting with **Design Craft** — senior-level UI/UX audit, redesign and
+**section-scoped editing** for websites and web apps.
+
 Each skill lives in its own folder under [`skills/`](skills/) with a standalone
 `SKILL.md` that follows the [Agent Skills specification](https://agentskills.io/specification).
-
-The documentation, install commands and download links for every skill are
-published on the TopDev website — the skill instructions live here and only
-here, so pushing an updated `SKILL.md` updates every consumer without a site
-deployment.
+The instructions live here and only here, so pushing an updated `SKILL.md`
+updates every consumer without a site deployment.
 
 ## Skills
 
 | Skill | What it does | Version |
 |---|---|---|
-| [`design-craft`](skills/design-craft/) | Design Craft: senior-level UI/UX audit, redesign and **section-scoped editing** for websites and web apps. | 1.2.0 |
+| [`design-craft`](skills/design-craft/) | Design Craft: senior-level UI/UX audit, redesign and **section-scoped editing** for websites and web apps. | 1.3.0 |
 
 ## Install
 
@@ -21,30 +21,33 @@ Using the Vercel Skills CLI (Node.js 22+):
 
 ```bash
 # List available skills without installing
-npx skills add bizrohitt/ai-skills --list
+npx skills add bizrohitt/Design-Craft --list
 
 # Install the design skill
-npx skills add bizrohitt/ai-skills --skill design-craft
+npx skills add bizrohitt/Design-Craft --skill design-craft
 ```
 
 Add `-g` to install for your user account instead of the current project, or
 `-a <agent>` to target a specific agent. The CLI places the skill in the right
-folder for each supported agent.
+folder for each supported agent. Both project-wide and global installs work with
+the bundled scripts.
 
 ### Manual install
 
 ```bash
-git clone https://github.com/bizrohitt/ai-skills.git
-cp -r ai-skills/skills/design-craft <your-agent-skills-folder>/
+git clone https://github.com/bizrohitt/Design-Craft.git
+cp -r Design-Craft/skills/design-craft <your-agent-skills-folder>/
 ```
 
 ## Repository layout
 
 ```text
-ai-skills/
+Design-Craft/
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── package.json            # npm test / npm run check
+├── tests/                  # unit tests for the bundled scripts and metadata
 └── skills/
     └── design-craft/
         ├── SKILL.md
@@ -54,6 +57,21 @@ ai-skills/
         ├── assets/
         └── scripts/
 ```
+
+## Development and tests
+
+The bundled scripts are plain Node.js 22+ ESM with no runtime dependencies
+beyond `playwright` for `capture.mjs`. Run the test suite from the repository
+root:
+
+```bash
+npm test
+npm run check   # syntax check both scripts + npm test
+```
+
+Tests cover argument parsing, colour detection, comment stripping, exclusions,
+filename collisions, and consistency between `SKILL.md` frontmatter,
+`CHANGELOG.md`, and this README.
 
 ## Adding a skill
 
@@ -66,7 +84,10 @@ ai-skills/
    `scripts/`, and keep the instructions in `SKILL.md` focused on how to use
    them.
 4. Add a `README.md` with install notes and any requirements.
-5. Bump the repository [`CHANGELOG.md`](CHANGELOG.md) and push to `main`.
+5. Bump `metadata.version` and `metadata.updated` in `SKILL.md`, add an entry
+   to [`CHANGELOG.md`](CHANGELOG.md), and update the version in the Skills
+   table above.
+6. Run `npm test` and push to `main`.
 
 ## Licence
 

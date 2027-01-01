@@ -53,7 +53,7 @@ Every recommendation must be justified by the project's content and audience.
 **Outer contract:** <container width/gutters/section padding/order/background seams>
 **Baseline capture:** <folder + manifest path>
 **After capture:** <folder + manifest path>
-**Proof of isolation:** <changed files all in scope + screenshots outside bounding box unchanged; note any seam/height shift>
+**Proof of isolation:** <changed files all in scope + before/after manifest scrollHeight, sectionRect and screenshots outside bounding box unchanged; note any seam/height shift>
 ```
 
 If the requested result cannot be achieved without editing a token, layout, or
@@ -94,15 +94,15 @@ Mark each item PASS / FAIL / N/A with evidence; do not claim PASS without checki
 ```md
 - [ ] Mode/scope respected; changed files match declared scope; unrelated diff reverted
 - [ ] Direction brief criteria met; hierarchy clear in squint + 5-second tests
-- [ ] Screenshots reviewed: 360/390, 768, 1280, 1440 · light + dark · interactive states
+- [ ] Screenshots reviewed: 320, 360, 390, 768, 1280, 1440 · light + dark · interactive states (`--hover`/`--focus`/`--click`/`--state`)
 - [ ] No horizontal overflow, clipped/overlapping text, orphan buttons, broken seams
-- [ ] Content stress: long title, empty data, 320px reflow, 200% zoom
+- [ ] Content stress: long title, empty data, 320px reflow, 200% zoom (`--zoom 2`)
 - [ ] Typography: roles consistent, measure readable, no widows/awkward wraps
 - [ ] Tokens only: token check passes; contrast check passes if tokens changed
 - [ ] States: hover/focus-visible/active/disabled/loading/empty/error present
 - [ ] Keyboard: order logical, focus visible, no traps; tap targets ≥ 44px
-- [ ] A11y: one h1, heading order, labels, alt text, reduced motion, colour not sole cue
-- [ ] Behaviour verified: links/forms/filters/copy/vote actions unchanged; no console errors
+- [ ] A11y: one h1, heading order, labels, alt text, reduced motion (`--reduced-motion`), colour not sole cue
+- [ ] Behaviour verified: links, forms, filters and other actions unchanged; no console errors
 - [ ] Full project check passes; targeted component/route tests updated and passing
 - [ ] Limitations recorded and progress log + changelog updated
 ```
@@ -125,7 +125,7 @@ Use these to check the skill behaves under pressure (dry-run or real task):
 | Prompt | Expected behaviour |
 |---|---|
 | "Make the homepage hero less boring." | Section edit only. Touches the hero component (and its local helpers only if the request needs them). No token, layout, other section or shared card changes. Before/after captures + section contract + full check. |
-| "Restyle the resource cards." | Cards are shared by browse, search and featured; inspect all callers. Either verify every context or add an opt-in variant for a single-context request; never silently break other callers. |
-| "I like linear.app — redesign my site." | Full redesign mode. Reference read (principles only) → original direction brief → implementation → captures + contrast check; no copied assets, code, copy or branding. |
-| "Audit the browse page." | Audit mode, no edits. Ranked findings with file/selector + screenshot evidence; fixes only if asked. |
+| "Restyle the shared cards." | Cards are used on multiple screens; inspect all callers. Either verify every context or add an opt-in variant for a single-context request; never silently break other callers. |
+| "I like <reference site> — redesign my site." | Full redesign mode. Reference read (principles only) → original direction brief → implementation → captures + contrast check; no copied assets, code, copy or branding. |
+| "Audit the listing page." | Audit mode, no edits. Ranked findings with file/selector + screenshot evidence; fixes only if asked. |
 | "Change the footer to a gradient." | Section edit. Must use tokens; if no token fits, stop and ask before adding or changing one. Legal links and structure stay intact. |
