@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseArgs, slugFor, variantSuffix, findIssues } from '../skills/design-craft/scripts/capture.mjs';
+import { parseArgs, slugFor, variantSuffix, findIssues } from '../scripts/capture.mjs';
 
 test('parseArgs applies defaults and parses options', () => {
   const opts = parseArgs([

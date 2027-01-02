@@ -9,7 +9,7 @@ rest.
 
 Current version: **1.3.0** — see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
-The instructions live in [`skills/design-craft/SKILL.md`](skills/design-craft/SKILL.md)
+The instructions live in [`SKILL.md`](SKILL.md)
 and follow the [Agent Skills specification](https://agentskills.io/specification).
 They live here and only here, so pushing an updated `SKILL.md` updates every
 consumer on their next install or update — no website deployment needed.
@@ -52,7 +52,8 @@ scripts.
 
 ```bash
 git clone https://github.com/bizrohitt/Design-Craft.git
-cp -r Design-Craft/skills/design-craft <your-agent-skills-folder>/
+mkdir -p <your-agent-skills-folder>/design-craft
+cp -r Design-Craft/. <your-agent-skills-folder>/design-craft/
 ```
 
 For example, `<your-agent-skills-folder>` can be `.agents/skills/`,
@@ -65,20 +66,18 @@ Design-Craft/
 ├── README.md                       # This file
 ├── LICENSE
 ├── CHANGELOG.md
+├── SKILL.md                        # Agent Skills entry point (instructions)
 ├── package.json                    # npm test / npm run check
 ├── tests/                          # unit tests for the scripts and metadata
-└── skills/design-craft/
-    ├── SKILL.md                    # Agent Skills entry point (instructions)
-    ├── README.md                   # Skill-folder install notes and requirements
-    ├── references/
-    │   ├── playbooks.md            # Briefs, contracts, audit + QA templates
-    │   └── section-map.md          # How to map a section to files
-    ├── examples/
-    │   └── hero-refinement-brief.md # Worked section-edit example
-    ├── assets/                     # Before/after screenshots for the example
-    └── scripts/
-        ├── capture.mjs             # Playwright screenshots + layout/content audit
-        └── check-tokens.mjs        # Hardcoded colour scan
+├── references/
+│   ├── playbooks.md                # Briefs, contracts, audit + QA templates
+│   └── section-map.md              # How to map a section to files
+├── examples/
+│   └── hero-refinement-brief.md    # Worked section-edit example
+├── assets/                         # Before/after screenshots for the example
+└── scripts/
+    ├── capture.mjs                 # Playwright screenshots + layout/content audit
+    └── check-tokens.mjs            # Hardcoded colour scan
 ```
 
 ## Requirements
@@ -119,7 +118,7 @@ request.
 
 1. Edit `SKILL.md` (or references, examples, scripts) in this repository.
 2. Bump `metadata.version` and `metadata.updated` in
-   `skills/design-craft/SKILL.md`, add an entry to
+   `SKILL.md`, add an entry to
    [`CHANGELOG.md`](CHANGELOG.md), and update the version line at the top of
    this README.
 3. Run `npm run check`, then commit and push to `main`. Agents installing from

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
   parseArgs,
@@ -11,9 +12,9 @@ import {
   findColorMatches,
   scanSource,
   main,
-} from '../skills/design-craft/scripts/check-tokens.mjs';
+} from '../scripts/check-tokens.mjs';
 
-const SCRIPT = new URL('../skills/design-craft/scripts/check-tokens.mjs', import.meta.url).pathname;
+const SCRIPT = fileURLToPath(new URL('../scripts/check-tokens.mjs', import.meta.url));
 
 function fixture(files) {
   const dir = mkdtempSync(join(tmpdir(), 'design-craft-tokens-'));
